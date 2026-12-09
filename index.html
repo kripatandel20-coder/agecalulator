@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Age Calculator</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">🎂</div>
+
+        <h1>Age Calculator</h1>
+
+        <p class="subtitle">
+            Calculate Your Exact Age
+        </p>
+
+        <form method="POST">
+
+            <label for="dob">
+                Enter Your Date of Birth
+            </label>
+
+            <input
+                type="date"
+                id="dob"
+                name="dob"
+                max="{{ today }}"
+                required
+            >
+
+            <button type="submit">
+                Calculate Age
+            </button>
+
+        </form>
+
+        {% if age %}
+
+        <div class="result">
+
+            <h2>Your Age Is</h2>
+
+            <div class="age-box">
+
+                <div class="age-item">
+                    <h1>{{ age.years }}</h1>
+                    <p>Years</p>
+                </div>
+
+                <div class="age-item">
+                    <h1>{{ age.months }}</h1>
+                    <p>Months</p>
+                </div>
+
+                <div class="age-item">
+                    <h1>{{ age.days }}</h1>
+                    <p>Days</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        {% if error %}
+
+            <p class="error">{{ error }}</p>
+
+        {% endif %}
+
+        <footer>
+            Made with ❤️ using Python Flask
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
